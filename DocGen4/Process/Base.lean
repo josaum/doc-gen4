@@ -81,6 +81,11 @@ structure Info extends NameInfo where
   -/
   sorried : Bool := false
   /--
+  Whether this declaration depends on `sorryAx`, directly or transitively
+  through other declarations (as reported by `Lean.collectAxioms`).
+  -/
+  dependsOnSorryAx : Bool := false
+  /--
   Whether this info item should be rendered
   -/
   render : Bool := true
