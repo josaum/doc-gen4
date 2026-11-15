@@ -170,7 +170,7 @@ CREATE TABLE IF NOT EXISTS declaration_verso_docstrings (
   position INTEGER NOT NULL,
   content BLOB NOT NULL,
   PRIMARY KEY (module_name, position),
-  FOREIGN KEY (module_name) REFERENCES modules(name) ON DELETE CASCADE
+  FOREIGN KEY (module_name, position) REFERENCES modules(name) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS name_info (
@@ -180,6 +180,7 @@ CREATE TABLE IF NOT EXISTS name_info (
   name TEXT NOT NULL,
   type BLOB NOT NULL,
   sorried INTEGER NOT NULL,
+  sorry_dep INTEGER NOT NULL,
   render INTEGER NOT NULL,
   PRIMARY KEY (module_name, position),
   FOREIGN KEY (module_name) REFERENCES modules(name) ON DELETE CASCADE
